@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Página Inicial</title>
+</head>
+<body>
+    <h1 th:text="${titulo}"> Título do Sistema</h1>
+    <p th:text="${mensagem}"> Mensagem inicial</p>
+
+    <hr>
+
+    <nav>
+        <a href="/"> Inicio</a> |
+        <a href="/dashboard"> Dashboard</a> |
+        <a href="/prioridades"> Prioridades</a> |
+        <a href="/orientações"> Orientações</a> |
+    </nav>
+</body>
+</html>

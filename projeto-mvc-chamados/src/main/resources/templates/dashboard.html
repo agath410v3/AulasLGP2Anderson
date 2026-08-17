@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard</title>
+</head>
+<body>
+
+
+<ul>
+  <li>Total de chamados: <span th:text="${total}">0</span></li>
+  <li>Quantidade de chamados abertos: <span th:text="${abertos}">0</span></li>
+  <li>Quantidade de chamados em análise: <span th:text="${emAnalise}">0</span></li>
+  <li>Quantidade de chamados concluídos: <span th:text="${concluidos}">0</span></li>
+</ul>
+</body>
+</html>

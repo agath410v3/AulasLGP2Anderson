@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Prioridades</title>
+</head>
+<body>
+
+
+<table>
+  <thead>
+  <tr>
+    <th>ID</th>
+    <th>Título</th>
+    <th>Categoria</th>
+    <th>Status</th>
+    <th>Prioridade</th>
+
+  </tr>
+  </thead>
+  <tbody>
+  <tr th:each="chamado : ${chamados}">
+    <td th:text="${chamado.id}">1</td>
+    <td th:text="${chamado.titulo}">Título</td>
+    <td th:text="${chamado.categoria}">Categoria</td>
+    <td th:text="${chamado.status}">Status</td>
+    <td th:text="${chamado.prioridade}">Prioridade</td>
+  </tr>
+  </tbody>
+
+</table>
+
+</body>
+</html>
