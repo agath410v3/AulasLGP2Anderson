@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Formulário de Chamado</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 30px; background: #f6f6f6; }
+        .container { background: white; padding: 20px; border-radius: 8px; max-width: 700px; }
+        label { font-weight: bold; }
+        input, textarea, select { width: 100%; padding: 8px; margin-top: 4px; }
+        button { padding: 10px 14px; background: #2e7d32; color: white; border: none; border-radius: 4px; }
+        a { color: #1565c0; }
+        .erro { color: #c62828; font-weight: bold; }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <h1>Formulário de Chamado</h1>
+
+    <p>
+        <a href="/chamados">Voltar para a lista</a>
+    </p>
+
+    <p class="erro" th:if="${mensagemErro}" th:text="${mensagemErro}"></p>
+
+    <!--
+        th:object associa o formulário ao objeto chamado enviado pelo Controller.
+        Esse objeto pode estar vazio, no cadastro, ou preenchido, na edição.
+    -->
+    <form th:action="@{/chamados/salvar}" th:object="${chamado}" method="post">
+
+        <!--
+            Campo oculto usado na edição.
+            Se houver ID, o save() atualiza. Se não houver ID, o save() cria novo registro.
+        -->
+        <input type="hidden" th:field="*{id}">
+
+        <p>
+            <label>Título:</label><br>
+            <input type="text" th:field="*{titulo}" required>
+        </p>
+
+        <p>
+            <label>Descrição:</label><br>
+            <textarea th:field="*{descricao}" rows="4" required></textarea>
+        </p>
+
+        <p>
+            <label>Categoria:</label><br>
+            <select th:field="*{categoria}" required>
+                <option value="">Selecione</option>
+                <option value="Suporte técnico">Suporte técnico</option>
+                <option value="Documentos">Documentos</option>
+                <option value="Matrícula">Matrícula</option>
+                <option value="Atendimento acadêmico">Atendimento acadêmico</option>
+            </select>
+        </p>
+
+        <p>
+            <label>Status:</label><br>
+            <select th:field="*{status}" required>
+                <option value="">Selecione</option>
+                <option value="ABERTO">ABERTO</option>
+                <option value="EM_ANALISE">EM_ANALISE</option>
+                <option value="CONCLUIDO">CONCLUIDO</option>
+                <option value="CANCELADO">CANCELADO</option>
+            </select>
+        </p>
+
+        <p>
+            <label>Prioridade:</label><br>
+            <select th:field="*{prioridade}" required>
+                <option value="">Selecione</option>
+                <option value="BAIXA">BAIXA</option>
+                <option value="MEDIA">MEDIA</option>
+                <option value="ALTA">ALTA</option>
+                <option value="URGENTE">URGENTE</option>
+            </select>
+        </p>
+
+        <p>
+            <label>Responsável:</label><br>
+            <input type="text" th:field="*{responsavel}" required>
+        </p>
+
+        <p>
+            <label>Data de abertura:</label><br>
+            <input type="date" th:field="*{dataAbertura}" required>
+        </p>
+
+        <button type="submit">Salvar</button>
+
+    </form>
+
+</div>
+</body>
+</html>
+
+
