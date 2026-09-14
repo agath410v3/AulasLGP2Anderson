@@ -107,4 +107,7 @@ public class Chamado {
     public LocalDate getDataAbertura(){return dataAbertura;}
 
     public void setDataAbertura(LocalDate dataAbertura){this.dataAbertura = dataAbertura;}
+
+    public void setDataAtualizacao(LocalDate now) {
+    }
 }
