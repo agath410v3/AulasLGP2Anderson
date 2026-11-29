@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Chamados</title>
+</head>
+<body>
+
+<h1>Lista de Chamados Acadêmicos</h1>
+<p>
+    Nesta página os chamados totais
+</p>
+
+<p>
+    Acesse também o console do H2 em:
+    <strong>http://localhost:8080/h2-console</strong>
+</p>
+
+
+<hr>
+
+<strong>Total de chamados:</strong>
+<table>
+    <tbody>
+    <tr th:each="item : ${totalizante}">
+        <td th:text="${item}"></td>
+    </tr>
+    </tbody>
+</table>
+
+</body>
+</html>
