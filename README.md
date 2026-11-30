@@ -4,4 +4,4 @@ Professor: Anderson Gomes Peixoto
 
 Alunos: Agatha Lovelace dos Santos Floriani
 
-Para a execução do projeto, deve abaixar a pasta 'projetofinalLGP2' e executar o arquivo 'ProjetoPersistenciaChamadasApplication' no IntelliJ IDEA. Depois disso, colocar no seu browser de preferência "localhost:8080".
+Para a execução do projeto, abra a pasta 'projetofinalLGP2' e executar o arquivo 'ProjetoPersistenciaChamadasApplication' no IntelliJ IDEA. Depois disso, colocar no seu browser de preferência, "localhost:8080".
