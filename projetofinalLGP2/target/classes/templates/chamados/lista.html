@@ -1,75 +1,66 @@
 <!DOCTYPE html>
-<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org" lang="pt-BR">
 <head>
     <meta charset="UTF-8">
-    <title>Lista de Chamados</title>
-    <style>
-        body { font-family: Arial, sans-serif; margin: 30px; background: #f6f6f6; }
-        h1 { color: #333; }
-        .container { background: white; padding: 20px; border-radius: 8px; }
-        .botao { display: inline-block; padding: 8px 12px; background: #2e7d32; color: white; text-decoration: none; border-radius: 4px; }
-        .editar { color: #1565c0; text-decoration: none; }
-        .excluir { color: #c62828; text-decoration: none; }
-        table { border-collapse: collapse; width: 100%; margin-top: 15px; }
-        th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
-        th { background: #e8e8e8; }
-        .sucesso { color: #2e7d32; font-weight: bold; }
-        .erro { color: #c62828; font-weight: bold; }
-    </style>
+    <title>Lista de Chamados - IFSP</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
-<body>
-<div class="container">
+<body class="bg-light">
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2>Chamados Acadêmicos</h2>
+        <div>
+            <a th:href="@{/chamados/novo}" class="btn btn-primary">+ Novo Chamado</a>
+            <a th:href="@{/api/relatorios/chamados/exportar/pdf}" class="btn btn-outline-danger ms-2">Exportar PDF</a>
+            <a th:href="@{/api/relatorios/chamados/exportar/xlsx}" class="btn btn-outline-success">Exportar Excel</a>
+            <a th:href="@{/api/relatorios/chamados/exportar/csv}" class="btn btn-outline-secondary">Exportar CSV</a>
+        </div>
+    </div>
 
-    <h1>Lista de Chamados Acadêmicos</h1>
+    <div th:if="${mensagemSucesso}" class="alert alert-success" th:text="${mensagemSucesso}"></div>
+    <div th:if="${mensagemErro}" class="alert alert-danger" th:text="${mensagemErro}"></div>
 
-    <p>
-        <a class="botao" href="/chamados/novo">Cadastrar novo chamado</a>
-    </p>
-
-    <!-- Mensagens temporárias enviadas pelo Controller com RedirectAttributes. -->
-    <p class="sucesso" th:if="${mensagemSucesso}" th:text="${mensagemSucesso}"></p>
-    <p class="erro" th:if="${mensagemErro}" th:text="${mensagemErro}"></p>
-
-    <table>
-        <thead>
-        <tr>
-            <th>ID</th>
-            <th>Título</th>
-            <th>Categoria</th>
-            <th>Status</th>
-            <th>Prioridade</th>
-            <th>Responsável</th>
-            <th>Data de abertura</th>
-            <th>Data de atualização</th>
-            <th>Ações</th>
-        </tr>
-        </thead>
-
-        <tbody>
-        <!-- th:each percorre a lista chamada "chamados", enviada pelo Controller. -->
-        <tr th:each="chamado : ${chamados}">
-            <td th:text="${chamado.id}">1</td>
-            <td th:text="${chamado.titulo}">Título</td>
-            <td th:text="${chamado.descricao}">Descrição</td>
-            <td th:text="${chamado.categoria}">Categoria</td>
-            <td th:text="${chamado.status}">Status</td>
-            <td th:text="${chamado.prioridade}">Prioridade</td>
-            <td th:text="${chamado.responsavel}">Responsável</td>
-            <td th:text="${chamado.dataAbertura}">2026-08-24</td>
-            <td>
-                <!-- th:href monta dinamicamente o link com o ID do chamado. -->
-                <a class="editar" th:href="@{/chamados/editar/{id}(id=${chamado.id})}">Editar</a>
-                |
-                <a class="excluir"
-                   th:href="@{/chamados/excluir/{id}(id=${chamado.id})}"
-                   onclick="return confirm('Deseja realmente excluir este chamado?');">
-                    Excluir
-                </a>
-            </td>
-        </tr>
-        </tbody>
-    </table>
-
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <table class="table table-hover align-middle">
+                <thead class="table-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>Título</th>
+                    <th>Categoria</th>
+                    <th>Prioridade</th>
+                    <th>Status</th>
+                    <th>Responsável</th>
+                    <th>Data Abertura</th>
+                    <th>Ações</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="chamado : ${chamados}">
+                    <td th:text="${chamado.id}">1</td>
+                    <td th:text="${chamado.titulo}">Título</td>
+                    <td th:text="${chamado.categoria}">Categoria</td>
+                    <td th:text="${chamado.prioridade}">NORMAL</td>
+                    <td>
+                        <span class="badge bg-info text-dark" th:text="${chamado.status}">ABERTO</span>
+                    </td>
+                    <td th:text="${chamado.responsavel}">Não atribuído</td>
+                    <td th:text="${chamado.dataAbertura}">2026-11-29</td>
+                    <td>
+                        <a th:href="@{/chamados/detalhes/{id}(id=${chamado.id})}" class="btn btn-sm btn-secondary">Detalhes</a>
+                        <a th:href="@{/chamados/editar/{id}(id=${chamado.id})}" class="btn btn-sm btn-warning">Editar / Atender</a>
+                        <a th:href="@{/chamados/excluir/{id}(id=${chamado.id})}"
+                           class="btn btn-sm btn-danger"
+                           onclick="return confirm('Deseja realmente excluir este chamado?');">Excluir</a>
+                    </td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(chamados)}">
+                    <td colspan="8" class="text-center text-muted">Nenhum chamado cadastrado.</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
 </div>
 </body>
 </html>

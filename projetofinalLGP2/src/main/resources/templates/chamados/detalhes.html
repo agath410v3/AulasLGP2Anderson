@@ -1,10 +1,37 @@
 <!DOCTYPE html>
-<html lang="en">
+<html xmlns:th="http://www.thymeleaf.org" lang="pt-BR">
 <head>
     <meta charset="UTF-8">
-    <title>Title</title>
+    <title>Detalhes do Chamado - IFSP</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
-<body>
+<body class="bg-light">
+<div class="container mt-4" style="max-width: 700px;">
+    <div class="card shadow-sm">
+        <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center">
+            <h4 class="mb-0">Detalhes do Chamado #<span th:text="${chamado.id}"></span></h4>
+            <span class="badge bg-info text-dark" th:text="${chamado.status}">ABERTO</span>
+        </div>
+        <div class="card-body">
+            <p><strong>Título:</strong> <span th:text="${chamado.titulo}"></span></p>
+            <p><strong>Categoria:</strong> <span th:text="${chamado.categoria}"></span></p>
+            <p><strong>Prioridade:</strong> <span th:text="${chamado.prioridade}"></span></p>
+            <p><strong>Responsável:</strong> <span th:text="${chamado.responsavel}"></span></p>
+            <p><strong>Data de Abertura:</strong> <span th:text="${chamado.dataAbertura}"></span></p>
+            <hr>
+            <p><strong>Descrição:</strong></p>
+            <p class="p-2 bg-light border rounded" th:text="${chamado.descricao}"></p>
 
+            <p><strong>Registro de Atendimento:</strong></p>
+            <p class="p-2 bg-light border rounded"
+               th:text="${chamado.registroAtendimento != null and !chamado.registroAtendimento.isBlank() ? chamado.registroAtendimento : 'Nenhum atendimento registrado até o momento.'}"></p>
+
+            <div class="mt-4 d-flex justify-content-between">
+                <a th:href="@{/chamados}" class="btn btn-secondary">Voltar para Lista</a>
+                <a th:href="@{/chamados/editar/{id}(id=${chamado.id})}" class="btn btn-warning">Editar / Atender</a>
+            </div>
+        </div>
+    </div>
+</div>
 </body>
 </html>
